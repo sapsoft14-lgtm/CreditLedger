@@ -101,18 +101,6 @@
     .btn-sm{padding:6px 10px;font-size:12px;border-radius:6px;}
     .btn:disabled{opacity:.5;cursor:default;}
 
-
-    /* ---------- Embedded web app ---------- */
-    .embed-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:26px;}
-    .embed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--table-head-bg);}
-    .embed-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
-    .embed-actions{display:flex;align-items:center;gap:6px;}
-    .embed-body{position:relative;height:80vh;min-height:520px;}
-    .embed-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;}
-    .embed-card.collapsed .embed-body{display:none;}
-    .embed-card.collapsed .embed-head{border-bottom:none;}
-    a.btn{text-decoration:none;}
-
     /* ---------- Layout ---------- */
     .wrap{max-width:1240px;margin:0 auto;padding:24px 28px 60px;}
 
@@ -693,21 +681,6 @@
         </tbody>
       </table>
     </div>
-
-    <!-- Embedded Web App -->
-    <div class="embed-card" id="embedCard">
-      <div class="embed-head">
-        <div class="embed-title">Embedded App</div>
-        <div class="embed-actions">
-          <button class="btn btn-ghost btn-sm" id="embedReloadBtn" title="Reload">Reload</button>
-          <a class="btn btn-ghost btn-sm" id="embedOpenLink" href="https://script.google.com/macros/s/AKfycbwKPI49AwDn6sfbPCTqRnWS7PruIlTCX8hCMQKVaFMlXm_5DSX9TQcp4xKcV0OY5eMb/exec" target="_blank" rel="noopener">Open in new tab</a>
-          <button class="btn btn-ghost btn-sm" id="embedToggleBtn">Collapse</button>
-        </div>
-      </div>
-      <div class="embed-body">
-        <iframe id="embedFrame" src="https://script.google.com/macros/s/AKfycbwKPI49AwDn6sfbPCTqRnWS7PruIlTCX8hCMQKVaFMlXm_5DSX9TQcp4xKcV0OY5eMb/exec" title="Embedded web app" loading="lazy" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
   </div>
 
   <!-- Settings Modal -->
@@ -1127,7 +1100,7 @@
      * If left blank, the app will prompt for it and remember it in this browser.
      * ========================================================================= */
     var CONFIG = {
-      WEB_APP_URL: 'PASTE_YOUR_DEPLOYED_WEB_APP_URL_HERE' // e.g. https://script.google.com/macros/s/AKfycbx.../exec
+      WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbwKPI49AwDn6sfbPCTqRnWS7PruIlTCX8hCMQKVaFMlXm_5DSX9TQcp4xKcV0OY5eMb/exec' // e.g. https://script.google.com/macros/s/AKfycbx.../exec
     };
 
     var STORAGE_KEY = 'sapCreditorsWebAppUrl';
@@ -1235,17 +1208,6 @@
         openSettings();
       });
       document.getElementById('logoutBtn').addEventListener('click', doLogout);
-
-      // ----- Embedded web app card -----
-      (function(){
-        var card=document.getElementById('embedCard'), frame=document.getElementById('embedFrame');
-        document.getElementById('embedReloadBtn').addEventListener('click',function(){frame.src=frame.src;});
-        document.getElementById('embedToggleBtn').addEventListener('click',function(){
-          var c=card.classList.toggle('collapsed');
-          this.textContent=c?'Expand':'Collapse';
-        });
-      })();
-
       document.getElementById('custLogoutBtn').addEventListener('click', doLogout);
       document.getElementById('custRefreshBtn').addEventListener('click', loadMyData);
 
